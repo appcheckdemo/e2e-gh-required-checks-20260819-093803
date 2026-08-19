@@ -1,0 +1,17 @@
+name: e2e-required-gate
+on:
+  pull_request:
+  push:
+jobs:
+  e2e-required-gate:
+    name: e2e-required-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail when FAIL_LANDING is present
+        run: |
+          if [ -f FAIL_LANDING ]; then
+            echo "FAIL_LANDING present; failing as requested by the Vex landing-gate E2E"
+            exit 1
+          fi
+          echo "no FAIL_LANDING; passing"
